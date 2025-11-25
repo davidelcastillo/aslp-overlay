@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Overlay Powerlifting ASLP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Oswald', sans-serif;
+            background-color: transparent;
+            /* Fondo transparente para OBS */
+        }
+
+        #main-container {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            /* Centrado horizontal */
+            width: 95%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            /* Oculto hasta que carguen datos */
+            transition: opacity 0.5s ease;
+        }
+
+        /* --- FILA SUPERIOR (Categoria, Nombre, Equipo) --- */
+        .top-row {
+            display: flex;
+            height: 80px;
+            color: white;
+        }
+
+        /* Caja 1: Categoría y Peso (Gradiente Azul/Morado) */
+        .box-cat {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            /* Ajusta colores si necesitas */
+            flex: 0 0 20%;
+            /* Ancho fijo aprox 20% */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0 20px;
+            border-right: 2px solid rgba(0, 0, 0, 0.2);
+        }
+
+        /* Caja 2: Nombre del Atleta (Negro Central) */
+        .box-name {
+            background: #1a1a1a;
+            /* Negro casi puro */
+            flex: 1;
+            /* Ocupa el espacio restante */
+            display: flex;
+            justify-content: flex-start;
+            /* Alineado a la izquierda como la foto */
+            align-items: center;
+            padding-left: 40px;
+        }
+
+        .athlete-name {
+            font-size: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Caja 3: Nombre del Equipo (Negro Derecha) */
+        .box-team {
+            background: #1a1a1a;
+            /* Mismo negro que el nombre */
+            flex: 0 0 25%;
+            /* Ancho fijo para el área negra de la derecha */
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 40px;
+            font-size: 32px;
+            color: #ccc;
+            /* Un poco más gris que el nombre */
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            /* Separador sutil */
+        }
+
+        /* --- FILA INFERIOR (Timer, Peso Actual, Intentos) --- */
+        .bottom-row {
+            display: flex;
+            height: 100px;
+            color: white;
+            margin-top: 5px;
+            /* Pequeña separación con la fila de arriba */
+        }
+
+        /* Caja Cronómetro (Negro) */
+        .box-timer {
+            background: #000;
+            flex: 0 0 15%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            font-weight: bold;
+            border-right: 3px solid #333;
+        }
+
+        /* Caja Peso Actual (Rojo) */
+        .box-current-weight {
+            background: #d32f2f;
+            /* Rojo intenso */
+            flex: 0 0 20%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 3px solid #a32323;
+        }
+
+        .weight-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .weight-value {
+            font-size: 48px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        /* Cajas de Intentos (Historial) */
+        .box-attempt {
+            background: #2c2c2c;
+            /* Gris oscuro por defecto */
+            flex: 1;
+            /* Se reparten el espacio */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 2px solid #444;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .box-attempt:last-child {
+            border-right: none;
+        }
+
+        .att-weight {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .att-status {
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* --- ESTADOS DE LOS INTENTOS (Tus reglas) --- */
+
+        /* Regla 1: Válido (Letra verde sin fondo) */
+        .status-valid .att-status {
+            color: #4caf50;
+            /* Verde */
+        }
+
+        /* Regla 2: Nulo (Letra roja sin fondo) */
+        .status-null .att-status {
+            color: #f44336;
+            /* Rojo */
+        }
+
+        /* Regla 3: Intento Actual (Fondo amarillo, letra negra) */
+        .status-current {
+            background: #ffeb3b !important;
+            /* Amarillo brillante */
+            color: black !important;
+            transform: scale(1.02);
+            /* Un pequeño pop visual */
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+        }
+
+        .status-current .att-status {
+            color: black;
+        }
+
+        .status-current .att-weight {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="main-container">
+        <div class="top-row">
+            <div class="box-cat">
+                <span id="catInfo">-105 JUNIOR</span>
+            </div>
+            <div class="box-name">
+                <span class="athlete-name" id="athleteName">NOMBRE ATLETA</span>
+            </div>
+            <div class="box-team">
+                <span id="teamName">EQUIPO</span>
+            </div>
+        </div>
+
+        <div class="bottom-row">
+            <div class="box-timer">
+                <span id="timer">1:00</span>
+            </div>
+            <div class="box-current-weight">
+                <span class="weight-value"><span id="currentWeight">0</span> KG</span>
+            </div>
+
+            <div class="box-attempt" id="boxAtt1">
+                <span class="att-weight" id="att1Weight">---</span>
+                <span class="att-status" id="att1Status">-</span>
+            </div>
+            <div class="box-attempt" id="boxAtt2">
+                <span class="att-weight" id="att2Weight">---</span>
+                <span class="att-status" id="att2Status">-</span>
+            </div>
+            <div class="box-attempt" id="boxAtt3">
+                <span class="att-weight" id="att3Weight">---</span>
+                <span class="att-status" id="att3Status">-</span>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        // REEMPLAZA ESTO CON EL LINK CSV DE TU HOJA 2
+        const SHEET_CSV_URL = 'TU_NUEVA_URL_CSV_DE_HOJA_2_AQUI';
+        const UPDATE_INTERVAL_MS = 1500; // Actualizar cada 1.5 segundos
+
+        async function updateOverlay() {
+            try {
+                // Fetch con timestamp para evitar caché
+                const response = await fetch(SHEET_CSV_URL + '&t=' + Date.now());
+                const text = await response.text();
+
+                // Parsear CSV (asumiendo que no hay comas DENTRO de los datos)
+                const rows = text.split('\n').map(row => row.split(','));
+
+                // Usamos siempre la FILA 2 (índice 1) como la fila "EN VIVO"
+                if (!rows[1] || rows[1].length < 10) {
+                    console.log("Esperando datos en la fila 2...");
+                    return;
+                }
+                const data = rows[1];
+
+                // --- MAPEO DE COLUMNAS (A=0, B=1, etc.) ---
+                // Ajustado a la estructura de tu Hoja 2 + las nuevas columnas
+                const apellido = clean(data[0]); // Col A
+                const nombre = clean(data[1]);   // Col B
+                const club = clean(data[2]);     // Col C
+                const categoria = clean(data[4]); // Col E (ej: -105)
+                const division = clean(data[6]);  // Col G (ej: Junior)
+
+                // Nuevas columnas de control (H en adelante)
+                const timerVal = clean(data[7]);         // Col H
+                const currentWeightVal = clean(data[8]); // Col I
+                const currentAttemptNum = parseInt(clean(data[9])) || 1; // Col J (Intento actual: 1, 2 o 3)
+
+                // Datos de intentos históricos
+                const att1W = clean(data[10]); // Col K
+                const att1S = clean(data[11]); // Col L (Estado: V, N)
+                const att2W = clean(data[12]); // Col M
+                const att2S = clean(data[13]); // Col N
+                const att3W = clean(data[14]); // Col O
+                const att3S = clean(data[15]); // Col P
+
+                // --- ACTUALIZAR EL DOM ---
+
+                // 1. Datos Fijos Superiores
+                document.getElementById('catInfo').innerText = `${categoria} ${division}`;
+                document.getElementById('athleteName').innerText = `${nombre} ${apellido}`;
+                document.getElementById('teamName').innerText = club;
+
+                // 2. Datos Fijos Inferiores (Timer y Peso Actual)
+                document.getElementById('timer').innerText = timerVal || "0:00";
+                document.getElementById('currentWeight').innerText = currentWeightVal || "---";
+
+                // 3. Lógica de los Intentos (Colores y Estados)
+                updateAttemptBox(1, currentAttemptNum, att1W, att1S);
+                updateAttemptBox(2, currentAttemptNum, att2W, att2S);
+                updateAttemptBox(3, currentAttemptNum, att3W, att3S);
+
+                // Mostrar el overlay si estaba oculto
+                document.getElementById('main-container').style.opacity = 1;
+
+            } catch (error) {
+                console.error("Error actualizando overlay:", error);
+            }
+        }
+
+        // Función auxiliar para manejar la lógica de colores de cada caja de intento
+        function updateAttemptBox(boxNum, currentActiveNum, weight, statusChar) {
+            const boxEl = document.getElementById(`boxAtt${boxNum}`);
+            const weightEl = document.getElementById(`att${boxNum}Weight`);
+            const statusEl = document.getElementById(`att${boxNum}Status`);
+
+            // Resetear clases
+            boxEl.className = 'box-attempt';
+            statusEl.className = 'att-status';
+
+            // Poner el peso
+            weightEl.innerText = weight || '---';
+
+            // Lógica de estado
+            if (boxNum === currentActiveNum) {
+                // ES EL INTENTO ACTUAL: Fondo Amarillo, Letra Negra
+                boxEl.classList.add('status-current');
+                statusEl.innerText = "INTENTO " + boxNum; // Texto opcional para el actual
+            } else {
+                // ES UN INTENTO PASADO O FUTURO
+                statusChar = statusChar.toUpperCase();
+                if (statusChar === 'V') {
+                    statusEl.classList.add('status-valid'); // Letra Verde
+                    statusEl.innerText = 'VÁLIDO';
+                } else if (statusChar === 'N') {
+                    statusEl.classList.add('status-null'); // Letra Roja
+                    statusEl.innerText = 'NULO';
+                } else {
+                    statusEl.innerText = '---'; // Pendiente
+                }
+            }
+        }
+
+        // Función para limpiar datos crudos del CSV (quitar comillas, espacios extra)
+        function clean(dataStr) {
+            if (!dataStr) return "";
+            return dataStr.replace(/"/g, '').trim();
+        }
+
+        // Iniciar el bucle de actualización
+        setInterval(updateOverlay, UPDATE_INTERVAL_MS);
+        updateOverlay(); // Primera llamada inmediata
+    </script>
+</body>
+
+</html>
