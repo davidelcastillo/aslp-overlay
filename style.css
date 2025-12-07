@@ -1,0 +1,192 @@
+ /* --- ESTILOS GENERALES --- */
+ body {
+     margin: 0;
+     padding: 0;
+     overflow: hidden;
+     font-family: 'Oswald', sans-serif;
+     background-color: transparent;
+     /* Fondo transparente para OBS */
+ }
+
+ #main-container {
+     position: absolute;
+     bottom: 50px;
+     left: 50%;
+     transform: translateX(-50%);
+     /* Centrado horizontal */
+     width: 95%;
+     max-width: 1400px;
+     display: flex;
+     flex-direction: column;
+     opacity: 0;
+     /* Oculto hasta que carguen datos */
+     transition: opacity 0.5s ease;
+ }
+
+ /* --- FILA SUPERIOR (Categoria, Nombre, Equipo) --- */
+ .top-row {
+     display: flex;
+     height: 80px;
+     color: white;
+ }
+
+ /* Caja 1: Categoría y Peso (Gradiente Azul/Morado) */
+ .box-cat {
+     background: linear-gradient(135deg, #2c3e50, #4ca1af);
+     /* Ajusta colores si necesitas */
+     flex: 0 0 20%;
+     /* Ancho fijo aprox 20% */
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     font-size: 28px;
+     font-weight: 700;
+     text-transform: uppercase;
+     padding: 0 20px;
+     border-right: 2px solid rgba(0, 0, 0, 0.2);
+ }
+
+ /* Caja 2: Nombre del Atleta (Negro Central) */
+ .box-name {
+     background: #1a1a1a;
+     /* Negro casi puro */
+     flex: 1;
+     /* Ocupa el espacio restante */
+     display: flex;
+     justify-content: flex-start;
+     /* Alineado a la izquierda como la foto */
+     align-items: center;
+     padding-left: 40px;
+ }
+
+ .athlete-name {
+     font-size: 50px;
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+ }
+
+ /* Caja 3: Nombre del Equipo (Negro Derecha) */
+ .box-team {
+     background: #1a1a1a;
+     /* Mismo negro que el nombre */
+     flex: 0 0 25%;
+     /* Ancho fijo para el área negra de la derecha */
+     display: flex;
+     justify-content: flex-end;
+     align-items: center;
+     padding-right: 40px;
+     font-size: 32px;
+     color: #ccc;
+     /* Un poco más gris que el nombre */
+     border-left: 2px solid rgba(255, 255, 255, 0.1);
+     /* Separador sutil */
+ }
+
+ /* --- FILA INFERIOR (Timer, Peso Actual, Intentos) --- */
+ .bottom-row {
+     display: flex;
+     height: 100px;
+     color: white;
+     margin-top: 5px;
+     /* Pequeña separación con la fila de arriba */
+ }
+
+ /* Caja Cronómetro (Negro) */
+ .box-timer {
+     background: #000;
+     flex: 0 0 15%;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     font-size: 42px;
+     font-weight: bold;
+     border-right: 3px solid #333;
+ }
+
+ /* Caja Peso Actual (Rojo) */
+ .box-current-weight {
+     background: #d32f2f;
+     /* Rojo intenso */
+     flex: 0 0 20%;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     border-right: 3px solid #a32323;
+ }
+
+ .weight-label {
+     font-size: 14px;
+     opacity: 0.8;
+ }
+
+ .weight-value {
+     font-size: 48px;
+     font-weight: bold;
+     line-height: 1;
+ }
+
+ /* Cajas de Intentos (Historial) */
+ .box-attempt {
+     background: #2c2c2c;
+     /* Gris oscuro por defecto */
+     flex: 1;
+     /* Se reparten el espacio */
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     border-right: 2px solid #444;
+     position: relative;
+     transition: all 0.3s ease;
+ }
+
+ .box-attempt:last-child {
+     border-right: none;
+ }
+
+ .att-weight {
+     font-size: 36px;
+     font-weight: bold;
+ }
+
+ .att-status {
+     font-size: 20px;
+     font-weight: bold;
+     text-transform: uppercase;
+     margin-top: 5px;
+ }
+
+ /* --- ESTADOS DE LOS INTENTOS (Tus reglas) --- */
+
+ /* Regla 1: Válido (Letra verde sin fondo) */
+ .status-valid .att-status {
+     color: #4caf50;
+     /* Verde */
+ }
+
+ /* Regla 2: Nulo (Letra roja sin fondo) */
+ .status-null .att-status {
+     color: #f44336;
+     /* Rojo */
+ }
+
+ /* Regla 3: Intento Actual (Fondo amarillo, letra negra) */
+ .status-current {
+     background: #ffeb3b !important;
+     /* Amarillo brillante */
+     color: black !important;
+     transform: scale(1.02);
+     /* Un pequeño pop visual */
+     z-index: 10;
+     box-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+ }
+
+ .status-current .att-status {
+     color: black;
+ }
+
+ .status-current .att-weight {
+     color: black;
+ }
