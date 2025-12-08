@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Overlay ASLP Manual - Rack & Colors</title>
+    <title>Overlay ASLP Manual - Sin Bordes Blancos</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -22,23 +22,20 @@
             background: transparent;
             font-family: 'Montserrat', sans-serif;
             overflow: hidden;
-            background-color: green
+            background-color: rgb(0, 0, 0)
         }
 
         /* CONTENEDOR PRINCIPAL */
         .container {
             width: 900px;
-            /* Ancho fijo para mantener proporción */
             display: flex;
             flex-direction: column;
             gap: 5px;
-            /* Espacio entre barras */
             opacity: 0;
-            /* Oculto hasta cargar */
             transition: opacity 0.3s ease;
         }
 
-        /* --- BARRA SUPERIOR (Categoria y Rack) --- */
+        /* --- BARRA SUPERIOR (MODIFICADA: SIN BORDES) --- */
         .top-bar {
             display: flex;
             height: 45px;
@@ -48,7 +45,7 @@
             background: linear-gradient(to right, var(--aslp-red-dark), var(--aslp-red-light));
             color: white;
             font-weight: 700;
-            font-size: 24px;
+            font-size: 26px;
             padding: 0 20px;
             display: flex;
             align-items: center;
@@ -58,7 +55,8 @@
             width: min-content;
             margin-left: 3%;
             border-radius: 8px;
-            border: 2px solid white;
+            /* border: 2px solid white;  <-- ELIMINADO */
+            border: none; 
         }
 
         .rack-box {
@@ -71,17 +69,14 @@
             align-items: center;
             justify-content: space-between;
             flex: 1.5;
-            border: 2px solid #ddd;
-            border-left: none;
+            /* border: 2px solid #ddd; <-- ELIMINADO */
+            /* border-left: none;      <-- ELIMINADO */
             border-radius: 8px;
-            border: 2px solid white;
+            /* border: 2px solid white; <-- ELIMINADO */
+            border: none;
         }
 
-        .timer-placeholder {
-            color: var(--aslp-red-light);
-        }
-
-        /* --- BARRA MEDIA (Nombre y Equipo) --- */
+        /* --- BARRA MEDIA (MODIFICADA) --- */
         .middle-bar {
             display: flex;
             height: 80px;
@@ -97,17 +92,18 @@
             flex: 2.5;
             line-height: 1.1;
             border-radius: 8px;
-            border: 2px solid white;
+            /* border: 2px solid white; <-- ELIMINADO */
+            border: none;
         }
 
         #apellido {
-            font-size: 36px;
+            font-size: 30px;
             font-weight: 900;
             text-transform: uppercase;
         }
 
         #nombre {
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 700;
             text-transform: uppercase;
         }
@@ -115,74 +111,73 @@
         .team-box {
             background: linear-gradient(to right, var(--aslp-black-dark), var(--aslp-black-light));
             color: white;
-            font-size: 20px;
+            font-size: 26px;
             font-weight: 700;
             padding: 0 20px;
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: flex-start;
             flex: 1;
             text-align: right;
-            border-left: 2px solid white;
             border-radius: 8px;
-            border: 2px solid white;
+            /* BORDES CAMBIADOS A NEGRO SÓLIDO */
+            border: 2px solid #000000; 
+            border-left: 2px solid #000000;
         }
 
-        /* --- BARRA INFERIOR (Logo e Intentos) --- */
+        /* --- BARRA INFERIOR (INTACTA) --- */
         .bottom-bar {
             background: white;
-            height: 70px;
+            height: 80px;
             display: flex;
             align-items: center;
             border-radius: 8px;
             border: 2px solid #ddd;
-            padding: 0 10px;
+            padding: 0 15px;
         }
 
         .logo-placeholder {
-            font-weight: 900;
-            font-size: 28px;
-            color: var(--aslp-black-dark);
-            padding-right: 20px;
+            width: 100%;
             display: flex;
             align-items: center;
+            justify-content: space-between;
         }
 
         img {
             width: 250px;
             height: 130px;
+            margin-top: 10px;
         }
 
         .attempts-container {
             display: flex;
-            gap: 15px;
-            margin-left: auto;
+            gap: 25px;
             align-items: center;
         }
 
         .attempt-num {
-            font-size: 38px;
-            font-weight: 700;
-            padding: 5px 15px;
-            border-radius: 6px;
+            font-size: 32px;
+            font-weight: 800;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
         }
 
-        /* Estados de intentos */
-        .att-good {
-            color: var(--aslp-green);
-        }
-
-        .att-bad {
-            color: var(--aslp-fail);
-        }
+        .att-good { color: var(--aslp-green); }
+        .att-bad { color: var(--aslp-fail); }
 
         .att-current {
             background-color: var(--aslp-yellow);
-            color: black;
-            font-weight: 900;
-            font-size: 42px;
-            /* Un poco más grande el actual */
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            color: black !important;
+            font-size: 36px;
+            padding: 2px 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            margin-left: 10px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
@@ -209,16 +204,16 @@
         <div class="bottom-bar">
             <div class="logo-placeholder">
                 <div class="logo-text">
-                    <img src="./img/logo.png" alt="">
+                    <img src="./img/logo.png" alt="Logo ASLP">
                 </div>
                 <div class="attempts-container" id="attemptsList">
-                </div>
+                    </div>
             </div>
         </div>
 
         <script>
             // =========================================
-            // PEGA AQUÍ TU URL DEL CSV 
+            // URL DEL CSV 
             // =========================================
             const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQGUeMy4bpW_I8XjVJkUmeLnSSGZob-M2v84Vnb9blFqB0xvf0LXruhlopbjpP3vHZ1vJK-9qcykTvL/pub?gid=1358783768&single=true&output=csv';
             // =========================================
@@ -231,47 +226,34 @@
                     const text = await res.text();
                     const rows = text.split('\n').map(r => r.split(','));
 
-                    // Validar que exista la fila 2
                     if (!rows[1] || rows[1].length < 2) return;
 
                     const data = rows[1];
 
-                    // --- MAPEO BASADO EN TU IMAGEN (image_9c607c.png) ---
-                    // A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8...
-
-                    const apellido = clean(data[1]); // Col B
-                    const nombre = clean(data[2]); // Col C
-                    const club = clean(data[3]); // Col D
-
-                    // Categoria: Col I (CatPeso) + Col F (Categoria) -> Ej: "74 JR"
+                    // --- MAPEO DE DATOS ---
+                    const apellido = clean(data[1]);
+                    const nombre = clean(data[2]);
+                    const club = clean(data[3]);
                     const catFull = clean(data[8]) + " " + clean(data[5]);
-
-                    // RACK: Col H (Índice 7)
                     const rackVal = clean(data[7]);
 
-                    // --- INTENTOS ---
-                    // Intento 1: Col J (9) y K (10)
+                    // Intentos
                     const int1Peso = clean(data[9]);
-                    const int1Est = clean(data[10]).toUpperCase(); // Estado (V o N)
-
-                    // Intento 2: Col L (11) y M (12)
+                    const int1Est = clean(data[10]).toUpperCase();
                     const int2Peso = clean(data[11]);
                     const int2Est = clean(data[12]).toUpperCase();
 
-                    // Intento Actual: Col P (15) es Peso Barra, Col Q (16) es Num Intento
                     const pesoBarra = clean(data[15]);
                     const numIntento = parseInt(clean(data[16])) || 1;
 
-                    // --- PINTAR DATOS EN HTML ---
+                    // --- PINTAR ---
                     document.getElementById('apellido').innerText = apellido;
                     document.getElementById('nombre').innerText = nombre;
                     document.getElementById('club').innerText = club;
                     document.getElementById('categoria').innerText = catFull;
-
-                    // Mostrar Rack con dos puntos antes (estilo :12)
                     document.getElementById('rack').innerText = rackVal ? ":" + rackVal : "";
 
-                    // --- LÓGICA DE COLORES DE INTENTOS ---
+                    // --- LÓGICA DE INTENTOS ---
                     const list = document.getElementById('attemptsList');
                     list.innerHTML = '';
 
@@ -281,29 +263,25 @@
                         s.innerText = peso;
 
                         if (isCurrent) {
-                            s.classList.add('att-current'); // Amarillo
+                            s.classList.add('att-current'); 
                         } else {
-                            // LÓGICA V vs N
                             if (estado === 'V') {
-                                s.classList.add('att-good'); // Verde
+                                s.classList.add('att-good');
                             } else {
-                                s.classList.add('att-bad');  // Rojo (para N o vacío)
+                                s.classList.add('att-bad');
                             }
                         }
                         return s;
                     };
 
-                    // 1. Mostrar Intento 1 (si ya pasamos al 2 o 3)
                     if (numIntento >= 2 && int1Peso) {
                         list.appendChild(createSpan(int1Peso, int1Est, false));
                     }
 
-                    // 2. Mostrar Intento 2 (si ya pasamos al 3)
                     if (numIntento >= 3 && int2Peso) {
                         list.appendChild(createSpan(int2Peso, int2Est, false));
                     }
 
-                    // 3. Mostrar el Peso Actual (Siempre es current)
                     if (pesoBarra) {
                         list.appendChild(createSpan(pesoBarra, '', true));
                     }
@@ -316,7 +294,7 @@
             }
 
             loadDataManual();
+            // setInterval(loadDataManual, 3000); // Descomentar para auto-refresh
         </script>
 </body>
-
 </html>
